@@ -49,7 +49,7 @@ class EHRPreprocessor:
         crosswalk_path = self.external_dir / "icd9_to_icd10_crosswalk.csv"
         if crosswalk_path.is_file():
             logger.info(f"Loading existing ICD crosswalk from {crosswalk_path}")
-            return pd.read_csv(crosswalk_path)
+            return pd.read_csv(crosswalk_path, dtype={"icd9_code": str, "icd10_code": str})
 
         logger.info("Generating standard ICD-9 to ICD-10 GEMs mapping dictionary...")
         mappings = [
